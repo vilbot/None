@@ -1,4 +1,4 @@
-// Appearance: None's colour theme (tty/theme.py). Every themes/*.yaml with its colours; a click
+// Appearance: None's colour theme (theme.py). Every themes/*.yaml with its colours; a click
 // (or Enter) switches to it everywhere at once: the shell, open terminals, nvim, Hyprland.
 import QtQuick
 import QtQuick.Layouts

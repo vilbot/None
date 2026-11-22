@@ -1,4 +1,4 @@
-// The settings icons in the bar, one per tab of the settings panel (tty/panel.sh), in its order;
+// The settings icons in the bar, one per tab of the settings panel (panel.sh), in its order;
 // a click opens the panel on that tab (a second click closes it). Help and theme have none.
 //   sound      the volume (low, medium, high); muted: red
 //   bluetooth  always the same

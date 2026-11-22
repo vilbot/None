@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""What the settings panel (tty/panel.sh) shows and does, one tab per class below. Two tabs
+"""What the settings panel (panel.sh) shows and does, one tab per class below. Two tabs
 are programs of their own in the panel's terminal: help (help.py), and update while an update
 runs or until you've seen how it ended (update.py).
 
@@ -351,7 +351,7 @@ class Help:   # its own program in the panel's terminal (help.py): keys and a su
         return []
 
 
-# (the colour theme is in the Settings app now: tty/settings)
+# (the colour theme is in the Settings app now: settings)
 TABS = {"sound": Sound, "bluetooth": Bluetooth, "network": Network, "update": Update, "help": Help}
 HELP = shlex.quote(str(pathlib.Path(__file__).resolve().with_name("help.py")))
 COMMON = [("j/k", "move"), ("H/L", "tab"), ("q", "close")]

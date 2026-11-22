@@ -1,9 +1,9 @@
 #!/usr/bin/env bash
 # The boot between Limine and the login: one screen, None's gray with a gruver16 wave (Plymouth
-# theme "none", tty/boot/plymouth.py), no text; it stays up until None draws its first frame. And
-# Limine's menu in gruver16 (tty/boot/limine.py).
-#   sudo tty/boot.sh        set it up (again, after changing the theme)
-#   sudo tty/boot.sh undo   back to the splash you had and Limine's own colours
+# theme "none", boot/plymouth.py), no text; it stays up until None draws its first frame. And
+# Limine's menu in gruver16 (boot/limine.py).
+#   sudo boot.sh        set it up (again, after changing the theme)
+#   sudo boot.sh undo   back to the splash you had and Limine's own colours
 # Needs Plymouth, and Limine as the boot loader with limine-mkinitcpio (as CachyOS sets it up):
 # the kernel's options and the initramfs are theirs here. With NVIDIA's driver it also loads
 # that early.
@@ -46,7 +46,7 @@ drop_quiet
 sed -i -E "/^KERNEL_CMDLINE/s/\"\$/ $quiet\"/" /etc/default/limine
 
 if modinfo nvidia_drm >/dev/null 2>&1; then
-    printf '# tty/boot.sh: NVIDIA loads in the initramfs, so the boot splash has a display early\nMODULES+=(nvidia nvidia_modeset nvidia_uvm nvidia_drm)\n' >"$early"
+    printf '# boot.sh: NVIDIA loads in the initramfs, so the boot splash has a display early\nMODULES+=(nvidia nvidia_modeset nvidia_uvm nvidia_drm)\n' >"$early"
 fi
 
 # Plymouth's last frame stays on screen until the next program draws (the login screen),

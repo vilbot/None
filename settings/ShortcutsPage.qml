@@ -1,4 +1,4 @@
-// Every action in tty/keys.json with its keys, by section, searchable by name or by keys.
+// Every action in keys.json with its keys, by section, searchable by name or by keys.
 // Click a key (or Enter on the row) and press new keys: Hyprland's binds are off meanwhile
 // (Keymap.qml), so they do nothing else; Esc twice cancels, Esc and a pause records Esc. "+" (or a) adds one more key, Backspace removes the row's keys.
 // Keys another action already has (in the same app, or on the desktop): Enter takes them over.
@@ -104,7 +104,7 @@ Item {
         Keymap.save(changes)
     }
 
-    // ---- what the window's keys do here (tty/keys.json's settings.* actions) ---------------
+    // ---- what the window's keys do here (keys.json's settings.* actions) ---------------
     function next() { if (current < shown.length - 1) current++ }
     function prev() { if (current > 0) current-- }
     function activate() {
@@ -157,7 +157,7 @@ Item {
     Text {
         anchors.centerIn: parent
         visible: page.shown.length === 0
-        text: Keymap.rows.length ? "nothing fits “" + page.query + "”" : "can't read tty/keys.json"
+        text: Keymap.rows.length ? "nothing fits “" + page.query + "”" : "can't read keys.json"
         font: Style.font
         color: Style.dim
     }
@@ -212,7 +212,7 @@ Item {
                     font: Style.font
                     color: rowItem.r.fixed ? Style.dim : rowItem.picked ? Style.strong : Style.text
                 }
-                Text {   // the action's name, for the picked row (what tty/keys.json calls it)
+                Text {   // the action's name, for the picked row (what keys.json calls it)
                     visible: rowItem.picked && !rowItem.r.fixed && rowItem.width > 700
                     text: rowItem.r.action ?? ""
                     font: Style.small

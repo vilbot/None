@@ -11,7 +11,7 @@ pty held by a background process; the tab shows everything it printed and passes
     update.py daemon     (start runs it) the update itself
 
 Files in $XDG_RUNTIME_DIR/none-update/: sock (attach connects to it), log (all it printed),
-state (the bar's update icon reads it, tty/shell/Status.qml):
+state (the bar's update icon reads it, shell/Status.qml):
     running   it's working
     waiting   it waits for you (a password, a y/n): nothing printed for a moment and the last
               line asks something

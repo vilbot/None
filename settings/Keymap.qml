@@ -1,7 +1,7 @@
-// The keys of the desktop (tty/keys.json with yours laid over it), for the Shortcuts page: its
+// The keys of the desktop (keys.json with yours laid over it), for the Shortcuts page: its
 // rows, saving (what you changed, to ~/.config/none/keys.json, then `hyprctl reload`, which binds
-// them again through tty/binds.lua), undo, and recording
-// keys: Hyprland switches to an empty submap ("none-record", tty/binds.lua) meanwhile, so the keys
+// them again through binds.lua), undo, and recording
+// keys: Hyprland switches to an empty submap ("none-record", binds.lua) meanwhile, so the keys
 // pressed reach this window and do nothing else.
 pragma Singleton
 import QtQuick
@@ -112,7 +112,7 @@ Singleton {
     function save(changes, history) {
         const before = {}
         for (const a in changes) {
-            if (!rows.some(r => r.action === a)) { error = "no action " + a + " in tty/keys.json"; return }
+            if (!rows.some(r => r.action === a)) { error = "no action " + a + " in keys.json"; return }
             before[a] = keysOf(a)
         }
         const data = JSON.parse(JSON.stringify(AppKeys.mine))

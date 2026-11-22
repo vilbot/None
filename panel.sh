@@ -1,7 +1,7 @@
 #!/usr/bin/env bash
 # The "None" desktop's control center (F5, or "Control center" in the launcher): a terminal down the
 # right side, over the windows, with tabs for sound, bluetooth, network, update and help
-# (what each shows and does: tty/panel/panel.py). Same keys on every tab: j/k move, H/L (or Tab, or a click on the tab
+# (what each shows and does: panel/panel.py). Same keys on every tab: j/k move, H/L (or Tab, or a click on the tab
 # line) switch tabs, q or Esc close; the tab's own keys are in the lines at the bottom, and a
 # click on one of those hints does what its key does. On the sound tab the mouse wheel changes the
 # volume of the row the cursor is on.
@@ -25,7 +25,7 @@ close() {
     w=$(hyprctl clients -j | jq -r '.[] | select(.class == "tty-panel") | .size[0]' | head -1)
     [[ -n $w ]] || return 0
     hyprctl dispatch "hl.dsp.window.move({ x = $w, y = 0, relative = true, $win })" >/dev/null
-    sleep 0.15   # the move's length (tty/hyprland.lua: 140ms)
+    sleep 0.15   # the move's length (hyprland.lua: 140ms)
     hyprctl dispatch "hl.dsp.window.close({ $win })" >/dev/null
 }
 

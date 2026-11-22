@@ -1,13 +1,13 @@
 #!/usr/bin/env bash
 # Logging in, set up with greetd on tty1:
-#   - greetd shows a login screen in None's look (tty/greeter, from a copy in /etc/greetd/none,
+#   - greetd shows a login screen in None's look (greeter, from a copy in /etc/greetd/none,
 #     which the greeter user can read): pick None or another installed desktop, then your
 #     password. If it can't start, tuigreet (plain text). Logging out comes back to it.
-#   - None's lock (sleep, Super+Ctrl+Q) is hyprlock (tty/lock), installed here too.
-#   sudo tty/login.sh [MODES]  set it up, or copy changes to it (tty/check.sh says when stale)
-#   sudo tty/login.sh undo     back to the login screen you had before
-#   tty/login.sh modes         (not root, in a Hyprland session) the monitors' modes as MODES
-#   both at once: sudo tty/login.sh "$(tty/login.sh modes)"
+#   - None's lock (sleep, Super+Ctrl+Q) is hyprlock (lock), installed here too.
+#   sudo login.sh [MODES]  set it up, or copy changes to it (check.sh says when stale)
+#   sudo login.sh undo     back to the login screen you had before
+#   login.sh modes         (not root, in a Hyprland session) the monitors' modes as MODES
+#   both at once: sudo login.sh "$(login.sh modes)"
 # Between desktops the text console shows for a moment: it gets gruver16's colours, no cursor,
 # and Hyprland's monitor modes (MODES, as kernel video= options): with Limine as the boot
 # loader; with another one the console keeps its own look.
@@ -43,13 +43,13 @@ fi
 pacman -S --needed --noconfirm greetd greetd-tuigreet hyprlock
 
 # None first, then the other desktops installed (/usr/share/wayland-sessions; not the uwsm
-# variants, nor None's own entry from tty/session.sh).
+# variants, nor None's own entry from session.sh).
 rm -rf "$sessions"
 mkdir -p "$sessions"
 desktop() {  # file, name, command
     printf '[Desktop Entry]\nType=Application\nName=%s\nExec=%s\n' "$2" "$3" >"$sessions/$1.desktop"
 }
-# through ~/.local/share/none (tty/install.sh's link) when it leads here: None's folder can move
+# through ~/.local/share/none (install.sh's link) when it leads here: None's folder can move
 start=$tty/start
 [[ $(readlink -f "$home/.local/share/none/start") == "$start" ]] && start=$home/.local/share/none/start
 desktop 1-none None "$start"
@@ -79,7 +79,7 @@ cat >/etc/greetd/config.toml <<EOF
 [terminal]
 vt = 1
 
-# the login screen (tty/greeter), at boot and after each logout
+# the login screen (greeter), at boot and after each logout
 # (comments only on their own lines: greetd's reader rejects them after a [section])
 [default_session]
 command = "bash $copy/greeter.sh"
@@ -95,7 +95,7 @@ if limine; then
     # no modes given (no Hyprland to ask): keep the ones already set
     [[ -n $modes ]] || modes=$(grep '^KERNEL_CMDLINE' /etc/default/limine | grep -oE 'video=[^ "]+' | paste -sd' ' || true)
     [[ $modes =~ ^(video=[A-Za-z0-9-]+:[0-9]+x[0-9]+@[0-9]+ ?)*$ ]] || { echo "odd modes: $modes" >&2; exit 1; }
-    [[ -n $modes ]] || echo "no monitor modes known: the console keeps its own (inside Hyprland: sudo tty/login.sh \"\$(tty/login.sh modes)\")"
+    [[ -n $modes ]] || echo "no monitor modes known: the console keeps its own (inside Hyprland: sudo login.sh \"\$(login.sh modes)\")"
     sed -i -E "/^KERNEL_CMDLINE/s/\"\$/ vt.default_red=$(channel 0) vt.default_grn=$(channel 2) vt.default_blu=$(channel 4) vt.global_cursor_default=0${modes:+ $modes}\"/" /etc/default/limine
     limine-update
 else

@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# Dark / light mode for the apps that aren't terminals (None's appearance.toggle, and tty/theme.py
+# Dark / light mode for the apps that aren't terminals (None's appearance.toggle, and theme.py
 # when the theme's variant changes):
 #   appearance.sh toggle | dark | light | get
 # - GTK 4 / libadwaita apps, Chrome (its Mode set to "Device") and websites, and anything else

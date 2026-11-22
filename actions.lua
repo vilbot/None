@@ -1,5 +1,5 @@
--- The None desktop's actions by name. Their keys are in tty/keys.json, bound by tty/binds.lua;
--- by hand: `hyprctl eval 'Actions["window.close"]()'`. tty/hyprland.lua makes the table global:
+-- The None desktop's actions by name. Their keys are in keys.json, bound by binds.lua;
+-- by hand: `hyprctl eval 'Actions["window.close"]()'`. hyprland.lua makes the table global:
 --   Actions = require("actions")({ tty = tty, programs = programs, desktops = 5 })
 
 return function(opts)
@@ -7,7 +7,7 @@ return function(opts)
     local A = {}
     local function run(dispatcher) return function() hl.dispatch(dispatcher) end end
     local function exec(cmd) return run(hl.dsp.exec_cmd(cmd)) end
-    local shell = "qs -p " .. tty .. "shell ipc call "   -- None's shell (tty/shell)
+    local shell = "qs -p " .. tty .. "shell ipc call "   -- None's shell (shell)
 
     -- Desktops 1..N, wrapping around (Hyprland's relative workspaces don't stop at N).
     local function step(delta)
@@ -47,7 +47,7 @@ return function(opts)
     A["group.prev"] = run(hl.dsp.group.prev())
 
     -- Universal clipboard (as in Omarchy): Super+C/V/X copy, paste and cut in every app, terminals
-    -- too (tty/foot.ini: Ctrl+Insert copies, Shift+Insert pastes), so Ctrl+C stays the app's own
+    -- too (foot.ini: Ctrl+Insert copies, Shift+Insert pastes), so Ctrl+C stays the app's own
     local function shortcut(mods, key) return run(hl.dsp.send_shortcut({ mods = mods, key = key })) end
     A["clipboard.copy"] = shortcut("CTRL", "Insert")
     A["clipboard.paste"] = shortcut("SHIFT", "Insert")
@@ -56,7 +56,7 @@ return function(opts)
     -- Launching
     A["launcher"] = exec(P.launcher)
     A["terminal"] = exec(P.terminal)
-    A["settings"] = exec(tty .. "settings.sh")                       -- the Settings app (tty/settings)
+    A["settings"] = exec(tty .. "settings.sh")                       -- the Settings app (settings)
     A["help.keys"] = exec(tty .. "settings.sh shortcuts")
     A["layout.next"] = exec("hyprctl switchxkblayout all next")
     A["screenshot.region"] = exec(tty .. "bin/screenshot")
@@ -75,7 +75,7 @@ return function(opts)
     A["volume.up"] = exec("wpctl set-volume -l 1 @DEFAULT_AUDIO_SINK@ 5%+")
     A["panel.control"] = exec(tty .. "panel.sh")                     -- the control center (F5)
 
-    -- Session. Logout ends None: greetd shows the login screen again (tty/greeter)
+    -- Session. Logout ends None: greetd shows the login screen again (greeter)
     A["session.reload"] = run(hl.dsp.reload_config())
     A["session.exit"] = run(hl.dsp.exit())
     A["session.lock"] = exec(P.lock)

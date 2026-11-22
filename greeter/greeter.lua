@@ -1,5 +1,5 @@
 -- The login screen's Hyprland (run by greetd as the "greeter" user, from /etc/greetd/none, where
--- tty/login.sh copies this folder and what it needs). It looks like None right after logging
+-- login.sh copies this folder and what it needs). It looks like None right after logging
 -- in: the bar, one terminal; the terminal asks who you are (greeter.py).
 local here = "/etc/greetd/none/"
 package.path = here .. "?.lua;" .. package.path

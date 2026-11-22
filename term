@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# A terminal of the "None" desktop: foot with tty/foot.ini.
+# A terminal of the "None" desktop: foot with foot.ini.
 #   term [-a APP_ID] [COMMAND [ARGS...]]      default: your login shell
 dir=$(dirname "$(readlink -f "$0")")
 # the theme's colours (foot.ini includes them): written on the first start

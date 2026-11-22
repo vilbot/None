@@ -1,9 +1,9 @@
 #!/usr/bin/env python3
 """Limine's menu in gruver16: sets the colour options among limine.conf's global options (the
 lines before the first entry) and drops any wallpaper, so it's None's plain gray. Entries are
-left alone. Colours: tty/foot-colors.ini (the terminal palette) and tty/colors.lua.
+left alone. Colours: foot-colors.ini (the terminal palette) and colors.lua.
 
-    limine.py FILE        rewrite FILE (tty/boot.sh: /boot/limine.conf, after a backup)
+    limine.py FILE        rewrite FILE (boot.sh: /boot/limine.conf, after a backup)
     limine.py FILE --show print what FILE would become, change nothing
     limine.py FILE --remove   take the gruver16 options out again (the wallpaper stays gone)
 """
@@ -28,7 +28,7 @@ OPTIONS = {
 # also ours: these go (a wallpaper would cover the gray), and the colour spellings Limine accepts
 DROP = {"wallpaper", "wallpaper_style", "interface_branding_color", "interface_help_color"}
 MARK = "# gruver16 (None: boot/limine.py)"
-OLD_MARKS = {"# gruver16 (" + "dot" + "files: tty/boot/limine.py)"}   # what earlier versions wrote
+OLD_MARKS = {"# gruver16 (" + "dot" + "files: tty/" + "boot/limine.py)"}   # what earlier versions wrote
 
 
 def themed(text, add=True):

@@ -1,6 +1,6 @@
 // The launcher's text field, the same in the bar (LauncherWindow.qml) and on an empty desktop
 // (EmptyDesk.qml): what you type is Launcher.query. Its keys (run, move, complete, favorite, erase,
-// Chrome's new window / incognito, close) are the launcher's actions in tty/keys.json (AppKeys).
+// Chrome's new window / incognito, close) are the launcher's actions in keys.json (AppKeys).
 // What Tab would add shows dimmed after the text (Launcher.ghost); → at the end takes it too.
 import QtQuick
 

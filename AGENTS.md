@@ -3,7 +3,7 @@
 An all-terminal desktop on Hyprland (see `README.md`). This folder is the whole project: nothing
 in it may use files outside it, except the user's own in `~/.config/none/` (all optional) and
 state in `~/.local/state/none/`. `check.sh` verifies that; it must pass after every change.
-Paths below are relative to this folder (until it has its own repo, that is `tty/`).
+Paths below are relative to this folder.
 
 ## Layout
 | Path | What |
@@ -27,4 +27,4 @@ Paths below are relative to this folder (until it has its own repo, that is `tty
 - The ANSI "yellow" slot is sage (`base0A`) and ANSI "magenta" is the real yellow (`base0E`).
 - Quickshell hot-reloads `shell/` when a file changes; `qs -p shell log` shows QML errors.
 - After editing: `./check.sh`. It runs `Hyprland --verify-config`, checks keys, themes, scripts,
-  that this folder names nothing outside itself, and that a copy of it works with an empty home.
+  that this folder names nothing personal or outside itself, and that a copy of it works with an empty home.

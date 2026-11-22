@@ -35,7 +35,7 @@ Singleton {
     }
 
     // The app's own action brings the right window forward (Chrome: the tab; foot: the
-    // terminal that rang, focus_on_activate in tty/hyprland.lua). Without one: its app's window.
+    // terminal that rang, focus_on_activate in hyprland.lua). Without one: its app's window.
     // Without a "default" action, the first button that isn't a dismiss ("Run Cachy-Update").
     function main(n) {
         const dismissal = /^(close|dismiss|ignore|cancel|later|no)$/i

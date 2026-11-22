@@ -1,4 +1,4 @@
-# zsh in the "None" desktop (tty/hyprland.lua sets ZDOTDIR to this folder): your normal
+# zsh in the "None" desktop (hyprland.lua sets ZDOTDIR to this folder): your normal
 # ~/.zshrc, plus session commands that work in every terminal here.
 () {
     local here=$ZDOTDIR

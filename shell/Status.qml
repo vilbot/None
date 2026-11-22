@@ -45,7 +45,7 @@ Singleton {
     }
     Timer { interval: 3000; running: true; repeat: true; triggeredOnStart: true; onTriggered: connectivity.running = true }
 
-    // ---- updates: the update tab's state (tty/panel/update.py) and cachy-update's own last check
+    // ---- updates: the update tab's state (panel/update.py) and cachy-update's own last check
     //   "failed" (red, until you've seen it), "waiting" (yellow: it asks you something),
     //   "available" (green), "" (nothing to do)
     property string update: ""
@@ -78,7 +78,7 @@ Singleton {
             if (!root.typing(keyboard) || name === root.current) return
             root.current = name
             root.layout = name
-            // a text cursor shows it instead (tty/caret: the box at the cursor; it writes 1 while
+            // a text cursor shows it instead (caret: the box at the cursor; it writes 1 while
             // a text field is focused); read now, so a stale state can't hide it
             caretFile.reload()
             if (caretFile.text().trim() === "1") return

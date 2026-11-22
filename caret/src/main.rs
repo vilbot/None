@@ -7,8 +7,8 @@
 //!
 //! While a text field is focused (the input method is "active") it writes 1 to
 //! $XDG_RUNTIME_DIR/none-caret, else 0, and removes it when it quits: the shell's corner shows the
-//! layout only when there's no text cursor to show it at (tty/shell/Status.qml).
-//! Colours: None's theme (~/.local/state/none/theme.json); the box is drawn like tty/shell/Line.qml.
+//! layout only when there's no text cursor to show it at (shell/Status.qml).
+//! Colours: None's theme (~/.local/state/none/theme.json); the box is drawn like shell/Line.qml.
 
 use anyhow::{Context, Result, bail};
 use pangocairo::{cairo, pango};
@@ -35,17 +35,17 @@ use wayland_protocols_misc::zwp_input_method_v2::client::{
 };
 
 /// a keyboard that types: named so (the NuPhy's "…-keyboard", keyd's "keyd-virtual-keyboard"), not
-/// a headset's media buttons, which Hyprland lists as a keyboard too (as in tty/shell/Status.qml)
+/// a headset's media buttons, which Hyprland lists as a keyboard too (as in shell/Status.qml)
 fn typing(keyboard: &str) -> bool {
     keyboard.contains("keyboard")
 }
-// About a second in all: in (a fade, rising 6px, as tty/shell/Line.qml), held, out
+// About a second in all: in (a fade, rising 6px, as shell/Line.qml), held, out
 const FADE_IN: f64 = 0.10; // seconds
 const HOLD: f64 = 0.76;
 const FADE_OUT: f64 = 0.14;
 const RISE: f64 = 6.0; // px
 const FRAME: Duration = Duration::from_millis(16);
-const FONT: &str = "Hack"; // tty/shell/Ui.qml: Hack 14px, a box with 12/6 padding and a 1px border
+const FONT: &str = "Hack"; // shell/Ui.qml: Hack 14px, a box with 12/6 padding and a 1px border
 const FONT_PX: f64 = 14.0;
 const PAD_X: i32 = 12;
 const PAD_Y: i32 = 6;

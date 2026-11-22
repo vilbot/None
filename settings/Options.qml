@@ -1,6 +1,6 @@
 // Hyprland options the Settings app changes (the Keyboard & mouse page): their values now
-// (hyprctl getoption), applied live while you change them (tty/options.lua, through
-// `hyprctl eval`), and saved to ~/.config/none/settings.json, which tty/hyprland.lua applies at start.
+// (hyprctl getoption), applied live while you change them (options.lua, through
+// `hyprctl eval`), and saved to ~/.config/none/settings.json, which hyprland.lua applies at start.
 pragma Singleton
 import QtQuick
 import Quickshell

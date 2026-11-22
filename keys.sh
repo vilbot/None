@@ -1,8 +1,8 @@
 #!/usr/bin/env bash
-# Caps Lock = tap Esc, hold Ctrl (tty/keyd.conf), for None, which remaps nothing else: keyd, a
+# Caps Lock = tap Esc, hold Ctrl (keyd.conf), for None, which remaps nothing else: keyd, a
 # system service, so it applies in every desktop and on the console too.
-#   sudo tty/keys.sh        install keyd, copy the config, start it (again: copy changes)
-#   sudo tty/keys.sh undo   stop it (the config stays, unused)
+#   sudo keys.sh        install keyd, copy the config, start it (again: copy changes)
+#   sudo keys.sh undo   stop it (the config stays, unused)
 set -euo pipefail
 [[ $EUID == 0 ]] || { echo "run with sudo" >&2; exit 1; }
 tty=$(dirname "$(readlink -f "$0")")

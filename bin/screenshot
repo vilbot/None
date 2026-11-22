@@ -1,6 +1,6 @@
 #!/usr/bin/env bash
-# Screenshot of an area you drag (Esc cancels): None's screenshot.region (tty/actions.lua,
-# its key in tty/keys.json). Saves to ~/Pictures/Screenshots, copies the picture to
+# Screenshot of an area you drag (Esc cancels): None's screenshot.region (actions.lua,
+# its key in keys.json). Saves to ~/Pictures/Screenshots, copies the picture to
 # the clipboard (needs wl-copy, from the wl-clipboard package) and shows a notification with it.
 set -euo pipefail
 

@@ -1,9 +1,9 @@
 pragma Singleton
-// None's keys as tty/keys.json writes them ("SUPER + SHIFT + H"), for its own apps: the launcher's
+// None's keys as keys.json writes them ("SUPER + SHIFT + H"), for its own apps: the launcher's
 // and the Settings app's keys ("apps" there) and the desktop keys' labels. What you changed
 // (~/.config/none/keys.json: { "keys": { "action": ["SUPER + X"] } }) is laid over it. Keys are matched by
 // the key's Linux code (US names: on Swerty the key right of L is still "semicolon"), as Hyprland
-// does with its first layout. tty/settings uses this file too (a link).
+// does with its first layout. settings uses this file too (a link).
 //   AppKeys.action("launcher", event)  the action those keys are ("launcher.next"), or ""
 //   AppKeys.label("launcher.favorite") its first key ("Ctrl+F"), or ""
 //   AppKeys.parse("CTRL + N") / write(mods, name) / show("SUPER + {n}") / name(event)

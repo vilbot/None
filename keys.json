@@ -1,5 +1,5 @@
 {
-  "about": "None's keys. Desktop keys are Hyprland binds (tty/binds.lua, actions in tty/actions.lua), written the way Hyprland writes them: SUPER, CTRL, ALT, SHIFT + a key named as on the US layout (H, 1, Return, Escape, space, slash, F5). {n} = desktops 1..N, {dir} = H J K L, {arrow} = the arrow keys. apps = the launcher's and the Settings app's own keys (tty/shell/AppKeys.qml). Edited by hand or on the Settings app's Shortcuts page; saving there reloads Hyprland.",
+  "about": "None's keys. Desktop keys are Hyprland binds (binds.lua, actions in actions.lua), written the way Hyprland writes them: SUPER, CTRL, ALT, SHIFT + a key named as on the US layout (H, 1, Return, Escape, space, slash, F5). {n} = desktops 1..N, {dir} = H J K L, {arrow} = the arrow keys. apps = the launcher's and the Settings app's own keys (shell/AppKeys.qml). Edited by hand or on the Settings app's Shortcuts page; saving there reloads Hyprland.",
   "desktops": 5,
   "sections": [
     { "title": "Desktops", "actions": {

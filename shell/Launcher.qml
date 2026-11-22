@@ -1,12 +1,12 @@
 // The launcher (Super+Space): typed into the middle of the bar, results drop down below it.
-//   empty           the favorites (tty/favorites.txt; launcher.favorite in tty/keys.json adds or removes one)
+//   empty           the favorites (favorites.txt; launcher.favorite in keys.json adds or removes one)
 //   a name          apps, None's own entries (Settings, Control center, Files, Neovim, Terminal) and commands (Lock, Sleep,
 //                   Logout, Reboot, Shut down; the last two ask for a second Enter)
 //   Files <path>    the folder's contents: Enter opens a folder in yazi, a file in its app
 //   nvim <path>     the same, Enter opens it in nvim (its terminal closes with it)
 //   Terminal <path> the same, Enter opens a terminal there
 //   Google Chrome <text>  (or `chrome <text>`) websites: nothing typed yet, a new window (picked), then
-//                   the common ones (tty/sites.txt) and the ones you go to most; typing, what you typed (an
+//                   the common ones (sites.txt) and the ones you go to most; typing, what you typed (an
 //                   address, or a search), Chrome's history and Google's suggestions, as Chrome's
 //                   own address bar does. Enter opens it in Chrome,
 //                   Ctrl+N in a new window, Ctrl+Shift+N in a new incognito one (also on Google Chrome itself)
@@ -32,7 +32,7 @@ Singleton {
     readonly property string term: tty + "/term"   // None's terminal (Super+Enter)
     function exec(args) { return () => Quickshell.execDetached(args) }
     function sh(cmd) { return exec(["sh", "-c", cmd]) }
-    // apps go through gtk-launch: terminal apps then open in None's terminal (tty/bin)
+    // apps go through gtk-launch: terminal apps then open in None's terminal (bin)
     function app(id) { return sh("gtk-launch " + id) }
     function ipc(target, fn) { return exec(["qs", "-p", Quickshell.shellDir, "ipc", "call", target, fn]) }
 
@@ -49,7 +49,7 @@ Singleton {
         { id: "tty:nvim", name: "Neovim", detail: "nvim", words: "vim editor", pathCmd: "nvim", run: exec([term, "nvim"]) },
         { id: "cmd:lock", name: "Lock", detail: AppKeys.label("session.lock"), run: exec([tty + "/lock"]) },
         { id: "cmd:sleep", name: "Sleep", detail: "locks first", run: exec(["systemctl", "suspend"]) },
-        // ends None (closes every window): back to the login screen (tty/greeter)
+        // ends None (closes every window): back to the login screen (greeter)
         { id: "cmd:logout", name: "Logout", detail: AppKeys.label("session.exit"), words: "log out end session quit exit",
           confirm: true, run: exec(["hyprctl", "dispatch", "hl.dsp.exit()"]) },
         { id: "cmd:reboot", name: "Reboot", detail: "", confirm: true, run: exec(["systemctl", "reboot"]) },
@@ -130,7 +130,7 @@ Singleton {
         return m ? { word: m[1], text: m[2].trim() } : null
     }
     // Chrome as the launcher starts it: telling input methods where its text cursor is, so the
-    // keyboard layout shows there (tty/caret). Only the first start of Chrome counts: a running
+    // keyboard layout shows there (caret). Only the first start of Chrome counts: a running
     // Chrome keeps the flags it started with.
     readonly property var chromeCmd: ["google-chrome-stable", "--enable-wayland-ime"]
     // how: "" (a tab in Chrome's window), "incognito" or "window" (a new one)

@@ -1,4 +1,4 @@
-# The help tab's robot (tty/panel/help.py): which model answers. Yours: a copy in
+# The help tab's robot (panel/help.py): which model answers. Yours: a copy in
 # ~/.config/none/help.toml.
 #   backend = "claude"   Claude Code's CLI (`claude`), with `model` (haiku, sonnet, opus, or a full id).
 #                        It may only read files (None's, to find answers), never change them.

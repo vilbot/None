@@ -1,9 +1,9 @@
 //@ pragma AppId none-settings
 // The None desktop's Settings app: a window of its own (class none-settings), started by
-// tty/settings.sh [PAGE] (the launcher's "Settings", Alt+? for Shortcuts), which shows the open
-// one instead when there is one. Pages: Shortcuts (tty/keys.json), Appearance (the colour theme),
-// Keyboard & mouse (Hyprland's input options, tty/settings.json).
-// Its keys are the settings.* actions in tty/keys.json (AppKeys); the mouse picks what it's over.
+// settings.sh [PAGE] (the launcher's "Settings", Alt+? for Shortcuts), which shows the open
+// one instead when there is one. Pages: Shortcuts (keys.json), Appearance (the colour theme),
+// Keyboard & mouse (Hyprland's input options, settings.json).
+// Its keys are the settings.* actions in keys.json (AppKeys); the mouse picks what it's over.
 // Run by hand to see errors:  qs -p ~/.local/share/none/settings
 import QtQuick
 import QtQuick.Layouts
@@ -14,7 +14,7 @@ ShellRoot {
     id: app
     readonly property var pages: [
         { id: "shortcuts", name: "Shortcuts", file: "ShortcutsPage.qml", note: "~/.config/none/keys.json" },
-        { id: "appearance", name: "Appearance", file: "AppearancePage.qml", note: "tty/theme.py" },
+        { id: "appearance", name: "Appearance", file: "AppearancePage.qml", note: "theme.py" },
         { id: "input", name: "Keyboard & mouse", file: "InputPage.qml", note: "~/.config/none/settings.json" },
     ]
     property int pageIndex: Math.max(0, pages.findIndex(p => p.id === Quickshell.env("NONE_SETTINGS_PAGE")))
@@ -22,7 +22,7 @@ ShellRoot {
 
     IpcHandler {
         target: "settings"
-        function open(page: string): void { app.open(page) }   // tty/settings.sh focuses the window
+        function open(page: string): void { app.open(page) }   // settings.sh focuses the window
         function search(text: string): void { app.query = text }
     }
     property string query: ""

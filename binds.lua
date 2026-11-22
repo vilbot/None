@@ -1,11 +1,11 @@
--- None's keys as Hyprland binds: every desktop key in tty/keys.json runs its action from
--- tty/actions.lua. Plain Linux keys: nothing is remapped, apps get every key that isn't bound here
+-- None's keys as Hyprland binds: every desktop key in keys.json runs its action from
+-- actions.lua. Plain Linux keys: nothing is remapped, apps get every key that isn't bound here
 -- (the physical Cmd key is Super, which apps don't use, so desktop keys never collide with them).
 --   require("binds")(Actions, tty .. "keys.json", "~/.config/none/keys.json")
 -- The second file holds only what you changed ({ "keys": { "action": ["SUPER + X"] } }, written
 -- by the Settings app); its keys replace the action's own.
 -- An action keys.json names that actions.lua doesn't have is an error (Hyprland --verify-config
--- shows it: tty/check.sh).
+-- shows it: check.sh).
 
 local json = require("json")
 
@@ -36,7 +36,7 @@ local function expand(keys, action, desktops)
 end
 
 -- the "record" submap: no binds, so the Settings app's Shortcuts page gets every key while it
--- records one (tty/settings/Keymap.qml switches to it and back). The old emergency key resets it
+-- records one (settings/Keymap.qml switches to it and back). The old emergency key resets it
 -- if the app went away mid-recording.
 local function record_submap()
     hl.define_submap("none-record", function()
@@ -46,7 +46,7 @@ end
 
 return function(actions, file, yours)
     local keys, err = json.read(file)
-    if not keys then error("tty/keys.json: " .. tostring(err)) end
+    if not keys then error("keys.json: " .. tostring(err)) end
     local mine = yours and json.read(yours) or {}
     local changed = mine.keys or {}
     local desktops = mine.desktops or keys.desktops or 5
@@ -56,7 +56,7 @@ return function(actions, file, yours)
             for _, k in ipairs(changed[action] or def.keys or {}) do
                 for _, b in ipairs(expand(k, action, desktops)) do
                     local fn = actions[b[2]]
-                    if not fn then error("tty/keys.json: no action " .. b[2] .. " in tty/actions.lua") end
+                    if not fn then error("keys.json: no action " .. b[2] .. " in actions.lua") end
                     hl.bind(b[1], fn, { repeating = def["repeat"] == true, description = def.label })
                 end
             end

@@ -3,7 +3,7 @@
 
     help.py      runs in the panel's terminal (panel.sh switches to it for the help tab)
 
-Keys on top (tty/keys.json, as the Settings app's Shortcuts page shows them), the chat below. Type a
+Keys on top (keys.json, as the Settings app's Shortcuts page shows them), the chat below. Type a
 question, Enter asks. Up/Down scroll the keys, PgUp/PgDn the chat, Tab (or a click on a tab name)
 another tab, Esc closes the panel. The robot is a model of your choosing (help.toml), allowed to
 read None's files and nothing more; while it thinks, it narrates (funny-lines.txt, in order from
@@ -76,7 +76,7 @@ SHOWN = {"Escape": "Esc", "BackSpace": "Backspace", "Return": "Enter", "KP_Enter
 
 
 def show(keys, desktops):
-    """ "SUPER + SHIFT + {n}" -> "Super+Shift+1–5", as tty/shell/AppKeys.qml shows keys"""
+    """ "SUPER + SHIFT + {n}" -> "Super+Shift+1–5", as shell/AppKeys.qml shows keys"""
     parts = [p.strip() for p in keys.split("+") if p.strip()]
     key = parts[-1] if parts else ""
     key = f"1–{desktops}" if key == "{n}" else SHOWN.get(key, key)
@@ -87,7 +87,7 @@ def keys_rows():
     try:
         model = json.loads(KEYMAP.read_text())
     except (OSError, ValueError):
-        return [("", "(can't read tty/keys.json)", "")]
+        return [("", "(can't read keys.json)", "")]
     try:   # what you changed (the Settings app writes it)
         mine = json.loads((USER / "keys.json").read_text())
     except (OSError, ValueError):
