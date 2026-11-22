@@ -1,7 +1,0 @@
-google-chrome
-tty:nvim
-steam
-dev.zed.Zed
-tty:files
-tty:terminal
-zen
