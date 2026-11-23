@@ -35,7 +35,8 @@
     { "title": "Clipboard", "actions": {
       "clipboard.copy": { "keys": ["SUPER + C"], "label": "Copy, in any app" },
       "clipboard.paste": { "keys": ["SUPER + V"], "label": "Paste, in any app" },
-      "clipboard.cut": { "keys": ["SUPER + X"], "label": "Cut, in any app" }
+      "clipboard.cut": { "keys": ["SUPER + X"], "label": "Cut, in any app" },
+      "clipboard.selectall": { "keys": ["SUPER + A"], "label": "Select all, in any app" }
     } },
     { "title": "Launch & type", "actions": {
       "launcher": { "keys": ["SUPER + space"], "label": "Launcher" },

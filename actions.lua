@@ -46,12 +46,38 @@ return function(opts)
     A["group.next"] = run(hl.dsp.group.next())
     A["group.prev"] = run(hl.dsp.group.prev())
 
-    -- Universal clipboard (as in Omarchy): Super+C/V/X copy, paste and cut in every app, terminals
-    -- too (foot.ini: Ctrl+Insert copies, Shift+Insert pastes), so Ctrl+C stays the app's own
-    local function shortcut(mods, key) return run(hl.dsp.send_shortcut({ mods = mods, key = key })) end
-    A["clipboard.copy"] = shortcut("CTRL", "Insert")
-    A["clipboard.paste"] = shortcut("SHIFT", "Insert")
-    A["clipboard.cut"] = shortcut("CTRL", "X")
+    -- Universal clipboard (as in Omarchy): Super+C/V/X/A copy, paste, cut and select all in every
+    -- app, by sending it its own key: Ctrl+C/V/X/A. A terminal gets Ctrl+Shift+C/V for copy and
+    -- paste, so Ctrl+C stays its interrupt; None's shell (the launcher, where Ctrl+C erases) gets
+    -- Ctrl+Insert / Shift+Insert.
+    -- The key goes to whatever has the keyboard, down and then up: hl.dsp.send_shortcut can leave
+    -- the sent key stuck or repeating (Hyprland discussion 14099)
+    local function send(mods, key)
+        hl.dispatch(hl.dsp.send_key_state({ mods = mods, key = key, state = "down" }))
+        hl.timer(function()
+            hl.dispatch(hl.dsp.send_key_state({ mods = mods, key = key, state = "up" }))
+        end, { timeout = 50, type = "oneshot" })
+    end
+    local terminals = { foot = true, footclient = true, kitty = true, Alacritty = true,
+        ["com.mitchellh.ghostty"] = true, ["org.wezfurlong.wezterm"] = true }
+    local function keyboard_in()   -- "shell", "terminal" or "app"
+        for _, layer in ipairs(hl.get_layers()) do
+            if layer.mapped and layer.keyboard_interactivity == 1 then return "shell" end   -- exclusive
+        end
+        local class = (hl.get_active_window() or {}).class or ""
+        return (terminals[class] or class:find("^tty%-")) and "terminal" or "app"
+    end
+    local function clip(app, terminal, shell)
+        local keys = { app = app, terminal = terminal or app, shell = shell or app }
+        return function()
+            local k = keys[keyboard_in()]
+            send(k[1], k[2])
+        end
+    end
+    A["clipboard.copy"] = clip({ "CTRL", "C" }, { "CTRL SHIFT", "C" }, { "CTRL", "Insert" })
+    A["clipboard.paste"] = clip({ "CTRL", "V" }, { "CTRL SHIFT", "V" }, { "SHIFT", "Insert" })
+    A["clipboard.cut"] = clip({ "CTRL", "X" })
+    A["clipboard.selectall"] = clip({ "CTRL", "A" })
 
     -- Launching
     A["launcher"] = exec(P.launcher)

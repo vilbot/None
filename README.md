@@ -13,8 +13,8 @@ It's a session you add to an Arch install you already have, not a distribution.
   changeable; the colour theme, switched live in every terminal; keyboard and mouse.
 - **Control center** (F5): sound, bluetooth, network, updates, and a support bot that reads
   None's own files.
-- **Plain Linux keys**: Super runs the desktop, Ctrl stays the apps' key, Super+C/V/X copy,
-  paste and cut everywhere.
+- **Plain Linux keys**: Super runs the desktop, Ctrl stays the apps' key, Super+C/V/X/A copy,
+  paste, cut and select all everywhere.
 - **Login screen, lock, boot screen**: optional, in the same look.
 - **caret**: shows the keyboard layout at the text cursor when you switch it.
 
